@@ -2,7 +2,7 @@
 (function(){
 var C=window.SIPETIR_CONFIG,$i=function(i){return document.getElementById(i)},pesan=function(t){$i("le").textContent=t};
 if(!window.firebase||!C||/GANTI/.test(C.apiKey)){pesan("Firebase belum siap: periksa internet dan isi config.js.");masuk=function(){};$i("lb").onclick=null;return}
-firebase.initializeApp(C);var au=firebase.auth(),db=firebase.database(),R=db.ref("sipetir"),DOM="@sipetir-esdm.firebaseapp.com";
+firebase.initializeApp(C);var au=firebase.auth(),db=firebase.database(),R=db.ref("sipetir"),DOM="@sipetir-esdm-b520c.firebaseapp.com";
 var B={d:{},x:{},a:{}},S={},siap=false,tunggu=false,refs=[];
 var G={},antre=0; /* G: permohonan baru yang ditolak server; antre: kiriman yang belum dikonfirmasi */
 var st=document.createElement("div");st.id="onl";st.style.cssText="position:fixed;left:50%;bottom:6px;transform:translateX(-50%);z-index:99;font:600 11px sans-serif;padding:3px 10px;border-radius:99px;color:#fff;display:none";document.body.appendChild(st);
