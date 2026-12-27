@@ -50,7 +50,9 @@ var P=[dengar("sipetir/d",function(v){S.d=v}),dengar("sipetir/x",function(v){S.x
 if(a.u==="admin")P.push(dengar("sipetir/log",function(v){LOGA=Object.keys(v).map(function(k){return v[k]}).slice(-3000)}));
 return Promise.all(P).then(function(){ME=Object.assign({uid:uid,p:"*"},a);siap=true;tunggu=true;document.querySelectorAll("dialog[open]").forEach(function(d){d.close()});terap();fin(ME);st.style.display="block";catat("Masuk aplikasi")})})}
 masuk=function(){var u=$i("lu").value.trim().toLowerCase(),p=$i("lp").value;if(!u||!p)return;pesan("Menghubungkan...");
-au.setPersistence("session").then(function(){return au.signInWithEmailAndPassword(surel(u),p)}).then(function(c){return mulai(c.user.uid)}).then(function(){pesan("")}).catch(function(){au.signOut();pesan("Username atau kata sandi salah, akun nonaktif, atau tidak ada internet.")})};
+au.setPersistence("session").then(function(){return au.signInWithEmailAndPassword(surel(u),p)}).then(function(c){return mulai(c.user.uid)}).then(function(){pesan("")}).catch(function(e){au.signOut();
+var k=e===0?"akun-tidak-terdaftar-di-database":(e&&(e.code||e.message))||"tidak-diketahui";
+pesan("Gagal masuk. Kode: "+k+" (project: "+C.projectId+")")})};
 $i("lb").onclick=masuk;
 /* akun yang terdaftar dengan email asli (config.js) bisa mengatur ulang kata sandi lewat email */
 function surel(u){return (C.emailAsli||{})[u]||u+DOM}
