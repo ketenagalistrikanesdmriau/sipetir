@@ -282,6 +282,8 @@ dialog.stg .act{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:str
 #sttab td,#kptab td{vertical-align:middle}#sttab .aksi,#kptab .aksi{white-space:nowrap;width:1%}#sttab .aksi button,#kptab .aksi button{width:auto!important;min-width:0!important;flex:none;padding:5px 12px!important;font-size:12.5px!important;line-height:1.3;border-radius:10px}#sttab .aksi button+button,#kptab .aksi button+button{margin-left:6px}#sttab .aksi button:hover,#kptab .aksi button:hover{transform:translateY(-1px)}
 #st1>.tbs,#kp1>.tbs{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#st1>.tbs button:first-child,#kp1>.tbs button:first-child{margin-right:auto}
 .no-strk #strk,.no-kprk #kprk{display:none!important}
+
+[hidden]{display:none!important}
 </style>
 <style>header.hd{flex-wrap:nowrap;gap:0;position:relative}
 .rt{flex:1;min-width:0;margin:0 1cm;overflow:hidden;white-space:nowrap;color:#fff;font-size:13.5px;font-weight:600;line-height:28px;text-shadow:0 1px 2px rgba(0,0,0,.45)}
@@ -824,13 +826,13 @@ var mini='<div class="tg">'+kvh("Kab/Kota",t.kab||"-")+(TV==="iuptls"&&(tkw||tkv
 return '<div class="tinfo'+(mn?" mn":"")+'"><div class="tbar"><div class="tmini">'+mini+'</div><span class="tlab tfull">Informasi Data Teknis</span><button type="button" class="tgl" data-tg="'+E(key)+'"><span class="x1">&#9650; Ringkas</span><span class="x2">&#9660; Selengkapnya</span></button></div><div class="tfull tbody">'+h+"</div></div>"}
 function rT(){sinkron();var c=FT[TV];document.getElementById("tex").classList.add("hid");document.getElementById("ttl").textContent=c.ttl;document.getElementById("tsb").textContent=c.sub;
 var q=document.getElementById("tq").value.toLowerCase(),f=document.getElementById("tf").value;
-var all=D.filter(function(d){return d.jn===c.jn&&min5(d)});var cnt={lengkap:0,belum:0,kosong:0};all.forEach(function(d){cnt[sT(d)]++});
+var all=D.filter(function(d){return d.jn===c.jn});var cnt={lengkap:0,belum:0,kosong:0};all.forEach(function(d){cnt[sT(d)]++});
 function bx(k,n,lb){return '<div class="stat'+(f===k?" on":"")+'" data-f="'+k+'">'+ico(k==="all"?"co":k)+"<b>"+n+"</b><span>"+lb+"</span></div>"}
 document.getElementById("tst").innerHTML=bx("all",all.length,"Total perusahaan")+bx("lengkap",cnt.lengkap,"Data lengkap")+bx("belum",cnt.belum,"Data belum lengkap")+bx("kosong",cnt.kosong,"Belum diisi");
 var out="";
 all.forEach(function(d){var s=sT(d);if(f!=="all"&&s!==f)return;if((d.nm+" "+(d.nib||"")+" "+(d.nk||"")+" "+(d.np||"")).toLowerCase().indexOf(q)<0)return;
 var lb=s==="lengkap"?"Data lengkap":(s==="belum"?"Belum lengkap":"Belum diisi");
-out+='<div class="item ds'+(s==="lengkap"?" sg":s==="belum"?" sy":" sr")+'"><div class="top"><div class="nmr"><strong>'+E(d.nm)+'</strong><span class="badge'+(s==="lengkap"?" ok":s==="kosong"?" no":"")+'">'+lb+'</span><span class="mi">Jenis izin : '+(TV==="iuptls"?"IUPTLS":"IUJPTL")+'</span><span class="mi">NIB: '+E(d.nib||"-")+'</span><span class="mi">NKU: '+E(d.nk||"-")+'</span><span class="mi">No. Permohonan: '+E(d.np||"-")+'</span><span class="badge'+(d.done?" ok":"")+'">'+(d.done?kI(d)+" terbit":"Tahap "+(d.st+1)+" dari "+alur(d).length)+'</span></div></div>'+sm(d.tek&&d.tek[TV],d)+'<div class="act"><button data-t="edit" data-i="'+D.indexOf(d)+'">Input / Ubah Data Teknis</button></div></div>'});
+out+='<div class="item ds'+(s==="lengkap"?" sg":s==="belum"?" sy":" sr")+'"><div class="top"><div class="nmr"><strong>'+E(d.nm)+'</strong><span class="badge'+(s==="lengkap"?" ok":s==="kosong"?" no":"")+'">'+lb+'</span><span class="mi">Jenis izin : '+(TV==="iuptls"?"IUPTLS":"IUJPTL")+'</span><span class="mi">NIB: '+E(d.nib||"-")+'</span><span class="mi">NKU: '+E(d.nk||"-")+'</span><span class="mi">No. Permohonan: '+E(d.np||"-")+'</span><span class="badge'+(d.done?" ok":"")+'">'+(d.done?kI(d)+" terbit":"Tahap "+(d.st+1)+" dari "+alur(d).length)+'</span></div></div>'+sm(d.tek&&d.tek[TV],d)+(min5(d)?'<div class="act"><button data-t="edit" data-i="'+D.indexOf(d)+'">Input / Ubah Data Teknis</button></div>':'<div class="note">Input data teknis tersedia mulai tahap 4.</div>')+'</div>'});
 document.getElementById("tlist").innerHTML=out||'<div class="empty">Tidak ada perusahaan yang cocok.</div>'}
 function opt(o,v,nop){return (nop?"":'<option value="" disabled hidden'+(v?"":" selected")+'>-- Pilih --</option>')+o.map(function(x){return "<option"+(x===v?" selected":"")+">"+E(x)+"</option>"}).join("")}
 function stc(d){var n=d.done?7:d.st+1;return d.done?" sg":n===2?" sr":n>=3?" sy":""}
