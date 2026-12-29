@@ -262,7 +262,7 @@ a.lnk:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(20,30,50,.18)}
 .s button.nket{background:none;border:0;padding:2px 4px;font:inherit;color:var(--pri);text-decoration:underline;cursor:pointer}
 dialog label.ck input{width:auto;margin-right:6px}
 .badge.rv{background:color-mix(in srgb,#d64545 14%,transparent);color:#d64545}
-body.no-menu .edw,body.no-back [data-a="back"],body.no-del [data-a="del"],body.no-kedit #lkl [data-e],body.no-khapus #lkl [data-h],body.no-dbo #dbo,body.no-rw .rwb,body.no-rwdl .rwdl,body.no-xc #xc,body.no-xx #xx,body.no-xp #xp,body.no-sbk #sbk,body.no-hadd #hadd,body.no-tadd #tadd,body.no-uadd #vs [data-add],body.no-uubah #vs td button:not(.dg),body.no-uhapus #vs td button.dg{display:none!important}
+body.no-menu .edw,body.no-back [data-a="back"],body.no-udata [data-a="data"],body.no-del [data-a="del"],body.no-kedit #lkl [data-e],body.no-khapus #lkl [data-h],body.no-dbo #dbo,body.no-rw .rwb,body.no-rwdl .rwdl,body.no-xc #xc,body.no-xx #xx,body.no-xp #xp,body.no-sbk #sbk,body.no-hadd #hadd,body.no-tadd #tadd,body.no-uadd #vs [data-add],body.no-uubah #vs td button:not(.dg),body.no-uhapus #vs td button.dg{display:none!important}
 body.no-lihat .nket{pointer-events:none;text-decoration:none;color:inherit}
 body.no-add #add,body.no-ex #ex,body.no-next [data-a="next"],body.no-ket [data-a="ket"],body.no-tdb #tdb,body.no-detail #tlist .tgl,body.no-teknis #tlist [data-t],body.no-dbx #dbx,body.no-tpl #tpl,body.no-tup #tup,body.no-stb #stb,body.no-kpb #kpb,body.no-ttx #ttx,body.no-sttpl #sttpl,body.no-stup #stup{display:none!important}
 .bar button.tb.gear{flex:0 0 46px;width:46px;min-width:0;display:inline-flex;align-items:center;justify-content:center;padding:0}.gear svg{width:22px;height:22px;flex:none}
@@ -403,7 +403,7 @@ a.stat.portal .ic img{width:64px;height:64px;object-fit:contain}
 <dialog id="dlg"><h3 style="margin:0 0 6px">Permohonan Baru</h3>
 <label>Nama Perusahaan</label><input id="n" placeholder="Contoh: PT Siak Energi Lestari">
 <label>NIB (wajib, angka saja)</label><input id="nib" inputmode="numeric" placeholder="Contoh: 9120001234567"><div class="err" id="nibe" role="alert"></div>
-<label>Nomor Kegiatan Usaha (NKU) (wajib, angka saja)</label><input id="nk" inputmode="numeric" placeholder="Contoh: 9987654321012"><div class="err" id="nke" role="alert"></div>
+<label>Nomor Kegiatan Usaha (NKU) (wajib)</label><input id="nk" placeholder="Contoh: 9987654321012"><div class="err" id="nke" role="alert"></div>
 <label>Nomor Permohonan</label><input id="np" placeholder="Contoh: PMH-2026-0001">
 <label>Tanggal Permohonan</label><input id="tg" type="date">
 <label>Jenis izin</label><select id="j"><option>Izin Usaha Penyediaan Tenaga Listrik untuk Kepentingan Sendiri</option><option>Izin Usaha Jasa Penunjang Tenaga Listrik</option></select>
@@ -474,7 +474,7 @@ function alur(d){return d.jn.indexOf("Penyediaan")>-1?ALUR_U:ALUR_J}
 function tglIzin(d){var n=alur(d).length;return d.log[n]||d.log[n-1]||d.log[d.log.length-1]}
 var TTK=[],LOGA=[];
 var D=[];
-var filt="all",stageF=-1,PP=false;
+var filt="all",stageF="proses",PP=false;
 var BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 /* tanggal Indonesia: 02 Februari 2026. fmtS (singkat) khusus kartu permohonan di Beranda */
 function fmt(s){var p=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(s||""));return p&&BLN[p[2]-1]?("0"+p[3]).slice(-2)+" "+BLN[p[2]-1]+" "+p[1]:String(s||"")}
@@ -515,7 +515,7 @@ var last=d.st===alur(d).length-1;
 var can=!!(ME&&sipetirTahap(ME.g||ME.u,ME.u,alur(d)[d.st]));if(can)out+='<button class="p" data-a="next" data-i="'+i+'">'+(last?kI(d)+" Telah Terbit":"Selesaikan tahap & lanjut")+'</button>';
 
 }else out+='<span class="note">'+kI(d)+' diterbitkan pada '+fmtS(tglIzin(d))+' oleh Dinas PMPTSP.</span>';
-out+='<button class="p" data-a="ket" data-i="'+i+'">Keterangan'+(d.ket&&d.ket.length?" ("+d.ket.length+")":"")+'</button>';var ad=boleh("menu")&&(boleh("del")||(boleh("back")&&(d.done||d.st>1)));if(ad)out+='<div class="edw"><button class="p" data-a="menu">Edit &#9662;</button><div class="emenu hid">'+((d.done||d.st>1)?'<button class="dg" data-a="back" data-i="'+i+'">&larr; Kembali ke tahap sebelumnya</button>':'')+'<button class="dg" data-a="del" data-i="'+i+'">Hapus</button></div></div>';out+='<span class="tot">'+'<span class="badge'+(d.done?" ok":"")+'">Total '+dd(d.log[0],d.done?(tglIzin(d)):today())+' hari kerja</span>'+hariRevisi(d)+'</span></div></div>'});
+out+='<button class="p" data-a="ket" data-i="'+i+'">Keterangan'+(d.ket&&d.ket.length?" ("+d.ket.length+")":"")+'</button>';var ad=boleh("menu")&&(boleh("del")||boleh("udata")||(boleh("back")&&(d.done||d.st>1)));if(ad)out+='<div class="edw"><button class="p" data-a="menu">Edit &#9662;</button><div class="emenu hid">'+((d.done||d.st>1)?'<button class="dg" data-a="back" data-i="'+i+'">&larr; Kembali ke tahap sebelumnya</button>':'')+'<button data-a="data" data-i="'+i+'">Data Permohonan</button><button class="dg" data-a="del" data-i="'+i+'">Hapus</button></div></div>';out+='<span class="tot">'+'<span class="badge'+(d.done?" ok":"")+'">Total '+dd(d.log[0],d.done?(tglIzin(d)):today())+' hari kerja</span>'+hariRevisi(d)+'</span></div></div>'});
 document.getElementById("list").innerHTML=out||'<div class="empty">Tidak ada permohonan yang cocok.</div>';
 }
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -523,7 +523,7 @@ function pilihRingkas(e){var el=e.target.closest(".stat");if(!el)return;var v=el
 if(v==="menu")PP=!PP;else{stageF=v==="-1"?-1:v;PP=false}render()}
 ["stats","pp"].forEach(function(id){var el=document.getElementById(id);el.onclick=pilihRingkas;el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();var k=e.target.dataset.s;pilihRingkas(e);var f=el.querySelector('[data-s="'+k+'"]');if(f)f.focus()}}});
 var pend=-1,dlgN=document.getElementById("dlgn"),dnN=document.getElementById("dnn");
-document.getElementById("list").onclick=function(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;if(b.dataset.a==="menu"){var w=b.parentNode.querySelector(".emenu"),was=!w.classList.contains("hid");closeMenus();if(!was)w.classList.remove("hid");return}closeMenus();pend=+b.dataset.i;var d=D[pend];
+document.getElementById("list").onclick=function(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;if(b.dataset.a==="menu"){var w=b.parentNode.querySelector(".emenu"),was=!w.classList.contains("hid");closeMenus();if(!was)w.classList.remove("hid");return}closeMenus();pend=+b.dataset.i;var d=D[pend];if(b.dataset.a==="data"){if(boleh("udata"))ubahData(d);return}
 if(b.dataset.a==="lihat"){if(!boleh("lihat"))return;lihatKet(+b.dataset.i,+b.dataset.k);return}
 if(b.dataset.a==="ket"){openKet(+b.dataset.i);return}
 if(b.dataset.a==="back"){if(!boleh("back")||!(d.done||d.st>1))return;var t=d.done?alur(d).length-1:d.st-1;document.getElementById("dbt").textContent=d.nm+": persetujuan tahap "+(t+1)+" ("+alur(d)[t].n+") akan dibatalkan dan tahap tersebut diproses ulang.";document.getElementById("dlgb").showModal();return}
@@ -649,26 +649,33 @@ document.getElementById("hy").onclick=function(){if(boleh("del")&&D[pend])D.spli
 document.getElementById("dc").onclick=function(){dlgN.close()};
 dnN.onkeydown=function(e){if(e.key==="Enter")okDn()};
 document.getElementById("q").oninput=render;
-document.getElementById("fj").onchange=document.getElementById("fe").onchange=function(){stageF=-1;PP=false;render()};
+document.getElementById("fj").onchange=document.getElementById("fe").onchange=function(){if(stageF!==-1&&!(stageF==="selesai"&&document.getElementById("fe").value==="all"))stageF="proses";PP=false;render()};
 var dlg=document.getElementById("dlg");
 function cekAngka(i,l){var ok=/^\d*$/.test(document.getElementById(i).value.trim());document.getElementById(i+"e").textContent=ok?"":"Peringatan: "+l+" harus berupa angka saja (tanpa huruf, spasi, atau tanda baca).";return ok}
-[["nib","NIB"],["nk","NKU"]].forEach(function(x){document.getElementById(x[0]).addEventListener("input",function(){cekAngka(x[0],x[1])})});
-document.getElementById("add").onclick=function(){if(!boleh("add"))return;document.getElementById("tg").value=today();dlg.showModal()};
+[["nib","NIB"]].forEach(function(x){document.getElementById(x[0]).addEventListener("input",function(){cekAngka(x[0],x[1])})});
+var EDIT=null;
+function isiForm(v){["n","nib","nk","np","tg"].forEach(function(k){document.getElementById(k).value=v[k]||""});document.getElementById("nibe").textContent=document.getElementById("nke").textContent=""}
+function modeForm(d){EDIT=d;document.querySelector("#dlg h3").textContent=d?"Data Permohonan":"Permohonan Baru";var j=document.getElementById("j");j.disabled=!!d;if(d)j.value=d.jn}
+function ubahData(d){modeForm(d);isiForm({n:d.nm,nib:d.nib,nk:d.nk,np:d.np,tg:String(d.log[0]||"").slice(0,10)});dlg.showModal()}
+dlg.addEventListener("close",function(){if(EDIT){modeForm(null);isiForm({})}});
+document.getElementById("add").onclick=function(){if(!boleh("add"))return;modeForm(null);document.getElementById("tg").value=today();dlg.showModal()};
 document.getElementById("cx").onclick=function(){dlg.close()};
 document.getElementById("sv").onclick=function(){
 var n=document.getElementById("n").value.trim();if(!n){document.getElementById("n").focus();return}
 var nib=document.getElementById("nib").value.trim();if(!nib){document.getElementById("nibe").textContent="Peringatan: NIB wajib diisi (angka saja).";document.getElementById("nib").focus();return}if(!cekAngka("nib","NIB")){document.getElementById("nib").focus();return}
-var nk=document.getElementById("nk").value.trim();if(!nk){document.getElementById("nke").textContent="Peringatan: NKU wajib diisi (angka saja).";document.getElementById("nk").focus();return}if(!cekAngka("nk","NKU")){document.getElementById("nk").focus();return}
+var nk=document.getElementById("nk").value.trim();if(!nk){document.getElementById("nke").textContent="Peringatan: NKU wajib diisi.";document.getElementById("nk").focus();return}document.getElementById("nke").textContent="";
 var np=document.getElementById("np").value.trim();if(!np){document.getElementById("np").focus();return}
 var tg=document.getElementById("tg").value;if(!tg){document.getElementById("tg").focus();return}
-if(D.some(function(d){return String(d.log[0]).slice(0,4)==curY()&&nrm(d.np)===nrm(np)})){alert("Nomor permohonan "+np+" sudah ada pada tahun berjalan. Gunakan nomor lain.");document.getElementById("np").focus();return}
+if(D.some(function(d){return d!==EDIT&&String(d.log[0]).slice(0,4)==(EDIT?tg.slice(0,4):curY())&&nrm(d.np)===nrm(np)})){alert("Nomor permohonan "+np+" sudah ada pada tahun berjalan. Gunakan nomor lain.");document.getElementById("np").focus();return}
+if(EDIT){if(EDIT.log[1]&&tg>String(EDIT.log[1]).slice(0,10)){alert("Tanggal permohonan tidak boleh melewati tanggal tahap berikutnya.");return}
+EDIT.nm=n;EDIT.nib=nib;EDIT.nk=nk;EDIT.np=np;EDIT.log[0]=tg;dlg.close();render();return}
 var no=("000"+(D.length+101)).slice(-4);
 D.unshift({id:"IZN-2026-"+no,nm:n,nib:nib,nk:nk,np:np,jn:document.getElementById("j").value,st:1,log:[tg,today()],by:[ME?ME.n:"Admin"]});
 document.getElementById("n").value="";document.getElementById("nk").value="";document.getElementById("nib").value="";document.getElementById("np").value="";dlg.close();render()};
 var USERS=[];
 var ME=null,TEMA={};
 var HAK_DAFTAR=[["Halaman",[["beranda","Beranda"],["iuptls","Data IUPTLS"],["iujptl","Data IUJPTL"],["tt","Tenaga Teknis IUPTLS"],["stb","Surat Teguran"],["kpb","Kewajiban Pelaporan"],["akt","Riwayat Aktivitas"],["set","Pengaturan"]]],
-["Tombol di Beranda",[["add","+ Permohonan Baru"],["ex","Export Data"],["next","Selesaikan tahap & lanjut"],["ket","Keterangan"],["lihat","n keterangan (buka isi)"],["kedit","Edit keterangan"],["khapus","Hapus keterangan"],["menu","Edit \u25BE"],["back","Edit \u25BE: Kembali ke tahap sebelumnya"],["del","Edit \u25BE: Hapus"]]],
+["Tombol di Beranda",[["add","+ Permohonan Baru"],["ex","Export Data"],["next","Selesaikan tahap & lanjut"],["ket","Keterangan"],["lihat","n keterangan (buka isi)"],["kedit","Edit keterangan"],["khapus","Hapus keterangan"],["menu","Edit \u25BE"],["back","Edit \u25BE: Kembali ke tahap sebelumnya"],["udata","Edit \u25BE: Data Permohonan"],["del","Edit \u25BE: Hapus"]]],
 ["Tombol di Data IUPTLS / IUJPTL",[["tdb","Database"],["detail","Selengkapnya / Ringkas"],["teknis","Input / Ubah Data Teknis"]]],
 ["Tombol di Tenaga Teknis",[["ttx","Export Data"]]],
 ["Tombol di Surat Teguran",[["stbu","Ringkasan IUPTLS"],["stbj","Ringkasan IUJPTL"],["sttpl","Unduh Template"],["stup","Upload Data"],["stex","Export Data"],["sted","Edit (Pilih Manual / Hapus)"],["sthub","Hubungkan Manual"],["strk","Rekap Tahunan"]]],
@@ -683,7 +690,7 @@ function hk(t){var o={};t.split(" ").forEach(function(k){o[k]=true});return o}
 var HAK={admin:hk("beranda iuptls iujptl tt akt set add ex next ket tdb detail teknis dbx tpl tup stb kpb ttx stbu stbj sttpl stup kedit khapus menu back del "+SET_K+UMUM),
 esdm:hk("beranda iuptls iujptl tt ex next ket tdb detail teknis ttx stbu stbj sttpl stup dbx tpl tup"+UMUM),
 dpmptsp:hk("beranda ex next ket stbu stbj"+UMUM),viewer:hk("beranda tt stbu stbj"+UMUM)};
-function terkunci(r,k){if(r!=="admin"&&(k==="del"||k==="dbhp"))return false;if(k==="set")return r==="admin";if(k==="next"&&r==="viewer")return false;if(r!=="admin"&&SET_K.split(" ").indexOf(k)>-1)return false;return null}
+function terkunci(r,k){if(k==="udata"&&r==="admin")return true;if(r!=="admin"&&(k==="del"||k==="dbhp"))return false;if(k==="set")return r==="admin";if(k==="next"&&r==="viewer")return false;if(r!=="admin"&&SET_K.split(" ").indexOf(k)>-1)return false;return null}
 function bolehR(r,k){var t=terkunci(r,k);return t!==null?t:!!(HAK[r]&&HAK[r][k])}
 function boleh(k){return !!ME&&bolehR(ME.u,k)}
 function terapkanHak(){HAK_DAFTAR.slice(1).forEach(function(g){g[1].forEach(function(x){document.body.classList.toggle("no-"+x[0],!boleh(x[0]))})});
@@ -698,7 +705,7 @@ var f=USERS.filter(function(x){return x.on&&x.p&&x.id===u&&x.p===p})[0];
 if(!f){document.getElementById("le").textContent="Username atau kata sandi salah.";return}
 BUSY=true;document.getElementById("le").textContent="";document.getElementById("lb").disabled=true;document.querySelector(".lglogo").classList.add("bye");
 setTimeout(function(){BUSY=false;fin(f)},850)}
-function fin(f){ME=f;document.getElementById("le").textContent="";document.getElementById("lp").value="";rstEye();
+function fin(f){ME=f;stageF="proses";PP=false;document.getElementById("le").textContent="";document.getElementById("lp").value="";rstEye();
 document.body.classList.remove("out");document.getElementById("lg").classList.add("hide");
 document.getElementById("me").textContent=f.n;var hl=document.getElementById("hlogo");hl.style.animation="none";void hl.offsetWidth;hl.style.animation="";var adm=(f.u==="admin"),vw=f.u==="viewer",okt=(adm||vw||f.u==="esdm");document.body.classList.toggle("adm",adm);document.body.classList.toggle("vw",vw);terapkanHak();render()}
 function lgReset(){var l=document.querySelector(".lglogo");l.classList.remove("bye");l.style.animation="none";void l.offsetWidth;l.style.animation=""}
@@ -710,7 +717,7 @@ function rstEye(){var i=document.getElementById("lp");i.type="password";document
 document.getElementById("eye").onclick=function(){var i=document.getElementById("lp");var show=(i.type==="password");i.type=show?"text":"password";document.getElementById("eyes").style.display=show?"":"none";var t=show?"Sembunyikan kata sandi":"Tampilkan kata sandi";this.title=t;this.setAttribute("aria-label",t);i.focus()};
 document.getElementById("lb").onclick=masuk;
 document.getElementById("sbL").onclick=keluar;
-document.getElementById("sbH").onclick=function(){go("main")};
+document.getElementById("sbH").onclick=function(){stageF="proses";PP=false;go("main");render()};
 document.getElementById("sbT").onclick=function(){document.body.classList.toggle("sbc")};
 if(window.innerWidth<800)document.body.classList.add("sbc");
 document.getElementById("lp").onkeydown=function(e){if(e.key==="Enter")masuk()};
@@ -1194,7 +1201,7 @@ if(c!==""||row.length){row.push(c);R.push(row)}return R}
 function csvWb(rows){var ws={getRow:function(n){var r=rows[n-1]||[];return{getCell:function(i){var v=r[i-1];return{value:(v===undefined||v==="")?null:String(v).trim()}}}},eachRow:function(o,cb){rows.forEach(function(r,i){cb(ws.getRow(i+1),i+1)})}};return{getWorksheet:function(){return ws},worksheets:[ws]}}
 document.getElementById("tpl").onclick=function(){TPT="teknis";document.getElementById("tpjn").style.display="none";document.getElementById("tpfm").style.display="flex";document.getElementById("dlgtpn").textContent="Template data teknis "+(TV==="iujptl"?"IUJPTL":"IUPTLS")+". Pilih format file.";document.getElementById("dlgtp").showModal()};
 document.getElementById("tplb").onclick=function(){document.getElementById("dlgtp").close()};
-document.getElementById("tplc").onclick=function(){if(!TPT)return;document.getElementById("dlgtp").close();if(!needDL())return;saveF(tplFile(TPT)+"-"+today()+".csv","\ufeff"+(TPT!=="teknis"?tplRowsL(TPT):TV==="iujptl"?tplRowsJ():tplRows()).map(function(r){return r.map(function(v){v=String(v);return cs(/^\d{4}-\d{2}-\d{2}$/.test(v)?fmt(v):v)}).join(";")}).join("\r\n"))};
+document.getElementById("tplc").onclick=function(){if(!TPT)return;document.getElementById("dlgtp").close();if(!needDL())return;saveF(tplFile(TPT)+"-"+today()+".csv","\ufeff"+sipetirKosong(function(){return TPT!=="teknis"?tplRowsL(TPT):TV==="iujptl"?tplRowsJ():tplRows()}).map(function(r){return r.map(function(v){v=String(v);return cs(/^\d{4}-\d{2}-\d{2}$/.test(v)?fmt(v):v)}).join(";")}).join("\r\n"))};
 document.getElementById("tplx").onclick=function(){if(!TPT)return;document.getElementById("dlgtp").close();if(!needDL())return;loadJs(LIBX).then(function(){return (TPT!=="teknis"?tplWbL(TPT):TV==="iujptl"?tplWbJ():tplWb()).xlsx.writeBuffer()}).then(function(buf){saveF(tplFile(TPT)+"-"+today()+".xlsx",new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}))}).catch(function(){failMsg()})};
 document.getElementById("tup").onclick=function(){var f=document.getElementById("tupf");f.value="";f.click()};
 document.getElementById("tupf").onchange=function(){var f=this.files[0];if(!f)return;var csv=/\.csv$/i.test(f.name);if(!csv&&!/\.xlsx$/i.test(f.name)){impShow({fatal:1,er:["File harus berformat .xlsx atau .csv (gunakan template yang diunduh)."]});return}
@@ -1285,7 +1292,7 @@ var x=e.target.closest(".rx");if(x){var row=x.parentNode,box=row.parentNode;if(b
 var DBY="all";
 function curY(){return +today().slice(0,4)}
 SIC.yr='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>';
-function gKey(d){var t=d.tek&&(d.tek.iuptls||d.tek.iujptl)||{};if(t.kab||t.alamat)return "lok:"+[d.nm,t.kab,t.alamat].map(nrm).join("|");var n=String(d.nib||d.nk||"").trim();return n?"no:"+n+"|"+nrm(d.nm):"nm:"+nrm(d.nm)}
+function gKey(d){if(d.grp)return d.grp;var t=d.tek&&(d.tek.iuptls||d.tek.iujptl)||{};if(t.kab||t.alamat)return "lok:"+[d.nm,t.kab,t.alamat].map(nrm).join("|");var n=String(d.nib||d.nk||"").trim();return n?"no:"+n+"|"+nrm(d.nm):"nm:"+nrm(d.nm)}
 var DBG=[],DBH=[],DBS=[],DBO="asc";
 var SRT={"Surat Teguran":["tgr","surat"],"Laporan Tahunan":["lapt","laporan"],"Laporan kWh":["lapkwh","laporan"]};
 /* gabungan seluruh dokumen (termasuk Riwayat): satu baris per link + nomor */
@@ -1567,12 +1574,13 @@ keys=keys.filter(function(p){return p!==arr&&!Array.isArray(x[p])});
 var sub=k==="iuptls"?["jenis","kw","kva","sifat"]:["jenis","bidang","sub","kual","nosert","noreg","tgl"];
 function baris(o){return '<div class="rr" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:4px;margin:6px 0">'+sub.map(function(s){return inp('data-s="'+s+'" placeholder="'+s+'" title="'+s+'"',o[s])}).join("")+'<button type="button" class="tb" data-x="1">Hapus baris</button></div>'}
 function f(a,l,v,ty){return "<label>"+E(l)+"</label>"+inp('data-f="'+a+'"',v,ty)}
-var h=f("nm","Nama Perusahaan",d.nm)+f("nib","NIB (angka)",d.nib)+f("nk","NKU (angka)",d.nk)+keys.map(function(p){var v=p===tgl?izinDate(d,k):x[p];return f("t:"+p,nama[p]||L[p]||p,v,p===tgl?"date":"text")}).join("")+
+var h=f("nm","Nama Perusahaan",d.nm)+f("nib","NIB (angka)",d.nib)+f("nk","NKU",d.nk)+keys.map(function(p){var v=p===tgl?izinDate(d,k):x[p];return f("t:"+p,nama[p]||L[p]||p,v,p===tgl?"date":"text")}).join("")+
 '<label>'+(arr==="pemb"?"Data Pembangkit (jenis, kW, kVA, sifat)":"Data Usaha")+'</label><div id="rrs">'+(x[arr]||[]).map(baris).join("")+'</div><button type="button" class="tb" data-add="1">+ Baris</button><div class="err" id="eer"></div>';
 var m=lebar(dlgSt("Edit Data",d.nm,kotak(h),[["Simpan",function(){var v={};m.querySelectorAll("[data-f]").forEach(function(i){v[i.dataset.f]=i.value.trim()});
 var er=m.querySelector("#eer");if(!v.nm){er.textContent="Nama Perusahaan wajib diisi.";return}
-if(!/^\d*$/.test(v.nib)||!/^\d*$/.test(v.nk)){er.textContent="NIB dan NKU harus berupa angka.";return}
+if(!/^\d*$/.test(v.nib)){er.textContent="NIB harus berupa angka.";return}
 if(!v["t:"+tgl]){er.textContent="Tanggal terbit wajib diisi.";return}
+if(cekDobel(m,d,k,true))return;if(m._gab){d.grp=m._gab.key;m._gab.anggota.forEach(function(x){x.grp=d.grp})}
 var semua=t.all.map(function(r){return r.d});if(!semua.length)semua=[d];
 d.tek=d.tek||{};var n=d.tek[k]=d.tek[k]||{};keys.forEach(function(p){n[p]=v["t:"+p]});
 n[arr]=[].map.call(m.querySelectorAll(".rr"),function(r){var o={};r.querySelectorAll("[data-s]").forEach(function(i){o[i.dataset.s]=i.value.trim()});return o});
@@ -1582,7 +1590,8 @@ if(D.indexOf(d)<0){D.push(d)}
 /* identitas */
 semua.forEach(function(s){s.nm=v.nm;s.nib=v.nib;s.nk=v.nk;var y=s.tek&&s.tek[k];if(y){y.kab=n.kab;y.alamat=n.alamat}});
 catat("Mengubah data "+v.nm);m.close();render();rDB()}]]));
-m.addEventListener("click",function(e){if(e.target.dataset.x)e.target.parentNode.remove();if(e.target.dataset.add)m.querySelector("#rrs").insertAdjacentHTML("beforeend",baris({}))})}
+m.addEventListener("click",function(e){if(e.target.dataset.x)e.target.parentNode.remove();if(e.target.dataset.add)m.querySelector("#rrs").insertAdjacentHTML("beforeend",baris({}))});
+if(!t.all.length&&D.indexOf(d)<0)["nm","nib","nk"].forEach(function(n){m.querySelector('[data-f="'+n+'"]').addEventListener("change",function(){cekDobel(m,d,k)})})}
 /* surat teguran dan laporan: satu per satu */
 function satuan(r,tg,k){var T=r.d?(r.d.ds||[r.d]).map(function(d){return d.tek&&d.tek[k]}).filter(Boolean):[r.x],F=tg?[r.d?"tgr":"t"]:(r.d?["lapt","lapkwh"]:["a","b"]),ada={},R=[];
 var daftar=function(o,f){return tg?(o[f]||[]):pecah(o[f])};
@@ -1715,7 +1724,8 @@ function rb(p){var o=function(L,v){return L.map(function(x){return "<option"+(x=
 var m=form(baru?"Tambah Surat Keterangan":"Edit Surat Keterangan",s.nm||"",fld("nm","Nama Perusahaan",s.nm)+sel("kab","Kabupaten/Kota",KAB.map(function(x){return[x,x]}))+fld("al","Alamat",s.al)+'<label>Data Pembangkit Listrik (jenis, kW, kVA, sifat)</label><div id="rrs">'+s.pemb.map(rb).join("")+'</div><button type="button" class="tb" data-add="1">+ Pembangkit</button>'+fld("no","Nomor Surat",s.no)+fld("tg","Tanggal Surat",s.tg,"date")+fld("link","Link Surat",s.link,"url")+ERR,function(m){var v=ambil(m);v.id=s.id;v.pemb=[].map.call(m.querySelectorAll(".rr"),function(r){var o={};r.querySelectorAll("[data-s]").forEach(function(i){o[i.dataset.s]=i.value.trim()});return o});var e=cekSk(v);if(e)return salah(m,e);
 var i=SUKET.findIndex(function(x){return x.id===s.id});if(i<0)SUKET.push(v);else SUKET[i]=v;catat((baru?"Menambah":"Mengubah")+" suket "+v.nm);m.close();lukis()});
 if(s.kab)m.querySelector('[data-f="kab"]').value=s.kab;m.addEventListener("click",function(e){if(e.target.dataset.x)e.target.parentNode.remove();if(e.target.dataset.add)m.querySelector("#rrs").insertAdjacentHTML("beforeend",rb({}))})}
-function template(){loadJs(LIBX).then(function(){var wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("Suket");ws.addRow(KOL);ws.getRow(1).font={bold:true};ws.columns.forEach(function(c){c.width=24;c.numFmt="@"});return wb.xlsx.writeBuffer()}).then(function(b){saveF("template-suket.xlsx",new Blob([b]))}).catch(function(){saveF("template-suket.csv",KOL.join(";"))})}
+function template(){loadJs(LIBX).then(function(){var wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("Suket");ws.addRow(KOL);ws.getRow(1).font={bold:true};ws.columns.forEach(function(c){c.width=24;c.numFmt="@"});
+var isi=[KOL];SUKET.forEach(function(x){(x.pemb.length?x.pemb:[{}]).forEach(function(p,i){var f=!i;isi.push([f?x.nm:"",f?x.kab:"",f?x.al:"",p.jenis||"",String(p.kw||""),String(p.kva||""),p.sifat||"",f?x.no:"",f?x.tg:"",f?x.link||"":""])})});sipetirLembar(wb,isi);return wb.xlsx.writeBuffer()}).then(function(b){saveF("template-suket.xlsx",new Blob([b]))}).catch(function(){saveF("template-suket.csv",KOL.join(";"))})}
 function baca(rows){var baru=[],er=[],akhir=null;rows.slice(1).forEach(function(c,i){c=c.map(function(x){return String(x==null?"":x).trim()});if(!c.join(""))return;var p={jenis:c[3]||"",kw:c[4]||"",kva:c[5]||"",sifat:c[6]||"Utama"};
 if(!c[0]&&akhir){akhir.pemb.push(p);return}akhir={nm:c[0]||"",kab:c[1]||"",al:c[2]||"",pemb:[p],no:c[7]||"",tg:xdate(c[8])||"",link:c[9]||"",rn:i+2};baru.push(akhir)});
 var ok=[];baru.forEach(function(s){var e=cekSk(s);if(e)return er.push("Baris "+s.rn+": "+e);delete s.rn;var lama=SUKET.filter(function(x){return nrm(x.no)===nrm(s.no)&&nrm(x.nm)===nrm(s.nm)})[0];s.id=lama?lama.id:"SK-"+Date.now().toString(36)+"-"+ok.length;if(!lama||JSON.stringify([lama.kab,lama.al,lama.pemb,lama.tg,lama.link])!==JSON.stringify([s.kab,s.al,s.pemb,s.tg,s.link]))ok.push({s:s,lama:lama})});
@@ -1885,8 +1895,8 @@ var m=dlgSt("Detail Data Pembangkit",s.nm,'<div style="overflow:auto;margin:10px
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var HAL={beranda:"Daftar permohonan: perusahaan, jenis izin, NIB, NKU, nomor, tahapan, tanggal dan lama hari kerja. Kartu angka dapat diklik untuk menyaring; gunakan kolom cari untuk menemukan data.",iuptls:"Database PB-UMKU IUPTLS 2022 sampai sekarang: identitas, lokasi, data pembangkit, tanggal dan tautan dokumen, surat teguran dan laporan. Data lama ada di Riwayat.",iujptl:"Database izin IUJPTL: identitas, lokasi, jenis usaha, nomor dan tanggal izin, tautan dokumen, surat teguran dan laporan.",tt:"Daftar tenaga teknis dan perusahaan IUPTLS yang ditangani, diurutkan dari jumlah terbanyak.",stb:"Ringkasan dan daftar surat teguran IUPTLS/IUJPTL: perusahaan, lokasi, nomor, tanggal, tautan, dan kesesuaian dengan database.",kpb:"Ringkasan dan daftar laporan tahunan serta laporan kWh yang sudah disampaikan.",suket:"Surat keterangan usaha penyediaan tenaga listrik kepentingan sendiri sampai 500 kW: perusahaan, lokasi, total kapasitas (klik untuk rincian), nomor, tanggal, dan tautan.",akt:"Catatan aktivitas pengguna: waktu, nama, dan tindakan.",set:"Hari libur, tenaga teknis, akun pengguna, otorisasi, backup, dan pemulihan."};
-var F={tdb:"Membuka halaman database.",tpl:"Unduh format isian, isi di Excel tanpa mengubah judul kolom, lalu unggah.",sktpl:"Unduh format isian surat keterangan, isi di Excel, lalu unggah.",menu:"Membuka pilihan perbaikan permohonan.",add:"Klik, isi nama, nomor permohonan, dan tanggal NIB, dan NKU (angka saja), lalu Simpan.",next:"Menyelesaikan tahap yang sedang berjalan. Isi yang diminta, lalu konfirmasi.",ket:"Menulis catatan pada permohonan.",lihat:"Membaca catatan yang sudah ada.",kedit:"Memperbaiki catatan.",khapus:"Menghapus catatan.",menu:"Membuka pilihan perbaikan permohonan.",back:"Mengembalikan permohonan ke tahap sebelumnya.",del:"Menghapus permohonan. Tidak dapat dibatalkan.",detail:"Menampilkan atau meringkas seluruh tahap.",teknis:"Mengisi data teknis perusahaan, lalu Simpan.",rw:"Membandingkan dokumen lama dan terbaru.",rwdl:"Mengunduh riwayat.",dbo:"Mengurutkan daftar A-Z atau Z-A.",dbed:"Klik ikon pensil di samping nomor, pilih dokumen, ubah, lalu Simpan.",dbhp:"Klik ikon pensil, pilih Hapus, lalu klik sekali lagi untuk konfirmasi.",sbk:"Menyimpan seluruh data ke file di komputer.",pulih:"Memilih file backup lalu klik sekali lagi. Seluruh data diganti isi file.",hadd:"Menambah hari libur agar hitungan hari kerja benar.",tadd:"Menambah nama tenaga teknis.",uadd:"Mengisi nama, username, dan kata sandi minimal 8 karakter.",uubah:"Mengubah data atau status akun.",uhapus:"Menghapus akun.",rtx:"Menampilkan teks berjalan di bagian atas.",sked:"Klik Edit pada baris, ubah, lalu Simpan.",skdel:"Klik Hapus, lalu klik sekali lagi."};
+var HAL={beranda:"Daftar permohonan: perusahaan, jenis izin, NIB, NKU, nomor, tahapan, tanggal dan lama hari kerja. Saat dibuka tampil permohonan yang belum selesai semua tahapan; klik kartu Penerbitan Izin / PB-UMKU untuk melihat yang sudah terbit, atau Total Permohonan untuk semuanya. Kartu angka dapat diklik untuk menyaring; gunakan kolom cari untuk menemukan data.",iuptls:"Database PB-UMKU IUPTLS 2022 sampai sekarang: identitas, lokasi, data pembangkit, tanggal dan tautan dokumen, surat teguran dan laporan. Data lama ada di Riwayat.",iujptl:"Database izin IUJPTL: identitas, lokasi, jenis usaha, nomor dan tanggal izin, tautan dokumen, surat teguran dan laporan.",tt:"Daftar tenaga teknis dan perusahaan IUPTLS yang ditangani, diurutkan dari jumlah terbanyak.",stb:"Ringkasan dan daftar surat teguran IUPTLS/IUJPTL: perusahaan, lokasi, nomor, tanggal, tautan, dan kesesuaian dengan database.",kpb:"Ringkasan dan daftar laporan tahunan serta laporan kWh yang sudah disampaikan.",suket:"Surat keterangan usaha penyediaan tenaga listrik kepentingan sendiri sampai 500 kW: perusahaan, lokasi, total kapasitas (klik untuk rincian), nomor, tanggal, dan tautan.",akt:"Catatan aktivitas pengguna: waktu, nama, dan tindakan.",set:"Hari libur, tenaga teknis, akun pengguna, otorisasi, backup, dan pemulihan."};
+var F={tdb:"Membuka halaman database.",tpl:"Unduh format isian, isi di Excel tanpa mengubah judul kolom, lalu unggah.",sktpl:"Unduh format isian surat keterangan, isi di Excel, lalu unggah.",menu:"Membuka pilihan perbaikan permohonan.",add:"Klik, isi nama, nomor permohonan, NIB, NKU, dan tanggal permohonan, lalu Simpan.",next:"Menyelesaikan tahap yang sedang berjalan. Isi yang diminta, lalu konfirmasi.",ket:"Menulis catatan pada permohonan.",lihat:"Membaca catatan yang sudah ada.",kedit:"Memperbaiki catatan.",khapus:"Menghapus catatan.",menu:"Membuka pilihan perbaikan permohonan.",back:"Mengembalikan permohonan ke tahap sebelumnya.",del:"Menghapus permohonan. Tidak dapat dibatalkan.",detail:"Menampilkan atau meringkas seluruh tahap.",teknis:"Mengisi data teknis perusahaan, lalu Simpan.",rw:"Membandingkan dokumen lama dan terbaru.",rwdl:"Mengunduh riwayat.",dbo:"Mengurutkan daftar A-Z atau Z-A.",dbed:"Klik ikon pensil di samping nomor, pilih dokumen, ubah, lalu Simpan.",dbhp:"Klik ikon pensil, pilih Hapus, lalu klik sekali lagi untuk konfirmasi.",sbk:"Menyimpan seluruh data ke file di komputer.",pulih:"Memilih file backup lalu klik sekali lagi. Seluruh data diganti isi file.",hadd:"Menambah hari libur agar hitungan hari kerja benar.",tadd:"Menambah nama tenaga teknis.",uadd:"Mengisi nama, username, dan kata sandi minimal 8 karakter.",uubah:"Mengubah data atau status akun.",uhapus:"Menghapus akun.",rtx:"Menampilkan teks berjalan di bagian atas.",sked:"Klik Edit pada baris, ubah, lalu Simpan.",skdel:"Klik Hapus, lalu klik sekali lagi."};
 function cara(k,l){if(F[k])return F[k];if(/Upload/.test(l))return "Pilih file sesuai template, periksa jendela Detail (sebelum dan sesudah), lalu Setuju & Terapkan atau Batal.";if(/Template/.test(l))return "Unduh format isian, isi di Excel tanpa mengubah judul kolom, lalu unggah.";if(/Tambah/.test(l))return "Klik, isi semua kolom, lalu Simpan.";if(/Export|^CSV|^Excel|^PDF/.test(l))return "Mengunduh data dalam format yang dipilih.";if(/Ringkasan/.test(l))return "Membuka ringkasan "+l.replace("Ringkasan ","")+".";if(/Rekap/.test(l))return "Menampilkan rekap per tahun.";if(/Hubungkan/.test(l))return "Menghubungkan surat atau laporan yang belum sesuai dengan perusahaan di database.";if(/Edit/.test(l))return "Klik Edit, ubah atau hapus (Link / Satuan untuk satu per satu), lalu Simpan.";return "Klik tombol ini untuk menjalankan fungsi "+l+"."}
 function kat(){return [["admin","Admin"],["esdm","Dinas ESDM"],["dpmptsp","Dinas PMPTSP"],["viewer","Viewer"]].concat((HAK._roles||[]).map(function(r){return[r.k,r.n]}))}
 function isi(r){var nm=(kat().filter(function(x){return x[0]===r})[0]||[r,r])[1],c=(HAK._roles||[]).filter(function(x){return x.k===r})[0],base=c?c.base:r,B=[];
@@ -1938,7 +1948,7 @@ if(!bolehR(r,k))return false;var d=" "+k+" ",m=function(l){return (" "+l+" ").in
 if(k==="next"&&!sipetirDaftarTahap().some(function(x){return sipetirTahap(r,base,x)}))return false;
 if(m("add ex next ket lihat menu"))return has("beranda");
 if(m("kedit khapus"))return has("lihat");
-if(m("back del"))return has("menu");
+if(m("back del udata"))return has("menu");
 if(m("tdb detail teknis"))return has("iuptls","iujptl");
 if(k==="ttx")return has("tt");
 if(m("stbu stbj sttpl stup stex sted sthub strk tst"))return has("stb");
@@ -1958,12 +1968,12 @@ var ada=function(){return [].some.call(arguments,function(k){return sipetirAktif
 var pilih=function(a){return a.filter(Boolean)};
 function bagian(t,syarat,rows,ket){if(!syarat)return;h(t);if(ket)p(ket);rows.forEach(function(x){it(x[0],x[1])})}
 var S=["Simpan / Batal","Simpan menyimpan dan langsung tampil ke semua pengguna. Batal menutup jendela tanpa perubahan. Jika ada tulisan peringatan merah, perbaiki isian itu dulu."],TGL=["Tanggal","Klik ikon kalender dan pilih tanggal. Jangan tertukar antara tanggal surat dan tanggal hari ini."],LINK=["Link","Tempel alamat lengkap berawalan https://. Pastikan dokumen dapat dibuka oleh penerima."];
-bagian("Jendela Permohonan Baru",ada("add"),[["Nama Perusahaan","Wajib. Tulis persis seperti di OSS, contoh PT Siak Energi Lestari."],["NIB dan NKU","Wajib. Harus angka saja, tanpa spasi atau titik."],["Nomor Permohonan","Wajib. Salin dari dokumen permohonan."],["Tanggal Permohonan","Wajib. Menjadi awal hitungan hari kerja."],["Jenis izin","Pilih IUPTLS atau IUJPTL. Periksa sebelum menyimpan."],S]);
+bagian("Jendela Permohonan Baru",ada("add"),[["Nama Perusahaan","Wajib. Tulis persis seperti di OSS, contoh PT Siak Energi Lestari."],["NIB","Wajib. Harus angka saja, tanpa spasi atau titik."],["NKU","Wajib. Boleh angka, huruf, dan tanda baca."],["Nomor Permohonan","Wajib. Salin dari dokumen permohonan."],["Tanggal Permohonan","Wajib. Menjadi awal hitungan hari kerja."],["Jenis izin","Pilih IUPTLS atau IUJPTL. Periksa sebelum menyimpan."],S]);
 bagian("Jendela Konfirmasi Penyelesaian Tahap",ada("next"),[["Nama Tenaga Teknis","Muncul pada tahap tertentu, pilih satu nama. Jika kosong, minta Admin menambahkannya di Pengaturan."],["Link dokumen","Isi link yang diminta tahap tersebut (wajib jika bertanda wajib)."],TGL,["Setujui & Lanjut","Permohonan pindah ke tahap berikutnya. Periksa isian sebelum mengklik."],["Batal","Tahap tidak berubah."]]);
 bagian("Jendela Keterangan",ada("ket","lihat"),ada("ket","kedit")?[["Tanggal","Tanggal kejadian."],["Uraian","Tulis singkat dan jelas, misalnya dokumen yang harus diperbaiki."],["Reset waktu proses perizinan","Centang hanya jika hitungan hari kerja memang harus dimulai ulang."],["Simpan Keterangan / Tutup","Menyimpan catatan atau menutup jendela."]]:[["Tutup","Menutup jendela setelah membaca catatan."]]);
 bagian("Jendela konfirmasi kembali dan hapus permohonan",ada("back","del"),pilih([ada("back")&&["Ya, Kembalikan","Permohonan kembali ke tahap sebelumnya."],ada("del")&&["Hapus","Permohonan hilang dan tidak dapat dibatalkan."],["Batal","Tidak ada yang berubah."]]));
 bagian("Jendela Input / Ubah Data Teknis",ada("teknis"),[["Kabupaten/Kota, Alamat","Lokasi pembangkit atau usaha. Ejaan alamat dipakai untuk mencocokkan data upload."],["PIC, WhatsApp, Email","Kontak penanggung jawab."],["Pembangkit (IUPTLS)","Tiap baris: jenis, kapasitas kW, kVA, sifat (Utama, Cadangan, Darurat). Tambahkan baris untuk tiap unit. Total dihitung otomatis."],["Sertifikat Badan Usaha (IUJPTL)","Tiap baris: jenis usaha, bidang, sub bidang, kualifikasi, nomor sertifikat, nomor registrasi, tanggal."],S]);
-bagian("Jendela Tambah Data dan Edit di Database",ada("tdb_up","tdb_uj","dbed","dbhp"),[["Nama, NIB, NKU","Nama wajib. NIB dan NKU angka atau kosong."],["Kabupaten/Kota, Alamat","Gunakan ejaan yang sama dengan data sebelumnya agar masuk ke Riwayat perusahaan yang sama."],["Nomor dan tanggal PB-UMKU / Izin","Tanggal wajib. Tanggal berbeda menjadi dokumen baru di Riwayat."],["Baris pembangkit / usaha","Gunakan + Baris untuk menambah dan Hapus baris untuk membuang."],["Edit / Hapus","Klik ikon pensil, pilih dokumen. Hapus perlu diklik dua kali."],S]);
+bagian("Jendela Tambah Data dan Edit di Database",ada("tdb_up","tdb_uj","dbed","dbhp"),[["Nama, NIB, NKU","Nama wajib. NIB angka atau kosong. NKU bebas."],["Kabupaten/Kota, Alamat","Gunakan ejaan yang sama dengan data sebelumnya agar masuk ke Riwayat perusahaan yang sama."],["Nomor dan tanggal PB-UMKU / Izin","Tanggal wajib. Tanggal berbeda menjadi dokumen baru di Riwayat."],["Baris pembangkit / usaha","Gunakan + Baris untuk menambah dan Hapus baris untuk membuang."],["Edit / Hapus","Klik ikon pensil, pilih dokumen. Hapus perlu diklik dua kali."],S]);
 bagian("Jendela Tambah dan Edit Surat Teguran / Laporan",ada("tst","tlp","sted","kped"),[["Perusahaan","Pilih dari Database. Jika belum ada, tambahkan dulu di Database."],["Jenis laporan, Tahun","Khusus laporan: tahunan atau kWh, dan tahun yang dilaporkan."],["Nomor","Salin dari surat."],TGL,LINK,["Pilih Manual / Hubungkan Manual","Untuk data yang belum sesuai: pilih perusahaan yang benar lalu simpan."],["Link / Satuan","Mengubah atau menghapus satu surat saja. Centang Hapus yang ini, lalu Simpan."]]);
 bagian("Jendela Suket",ada("skadd","sked","skdel"),[["Data perusahaan","Nama, Kabupaten/Kota, dan Alamat wajib."],["Data pembangkit","Jenis, kW, kVA (angka, pakai titik untuk desimal), sifat. + Pembangkit untuk menambah."],["Nomor, Tanggal, Link Surat","Nomor dan tanggal wajib."],["Total kW di tabel","Klik untuk melihat rincian."],["Hapus","Klik Hapus lalu Klik lagi."]]);
 bagian("Jendela Export, Unduh Template, dan Riwayat",ada("ex","dbx","ttx","stex","kpx","tpl","sttpl","kpt","sktpl","rw"),pilih([ada("ex","dbx","ttx","stex","kpx")&&["Tahun terbit","Pilih tahun data yang diunduh."],ada("xc","xx","xp")&&["Format","Pilih format hasil unduhan yang tersedia. File tersimpan di folder Downloads."],ada("tpl","sttpl","kpt","sktpl")&&["Template","Pilih Excel (.xlsx) agar daftar pilihan dan rumus tersedia."],ada("rw")&&["Riwayat","Membandingkan dokumen per tanggal, terlama di kiri."]]));
@@ -1971,7 +1981,7 @@ bagian("Jendela Pengaturan",ada("set"),[["Hari libur","Isi tanggal, keterangan, 
 /* pengisian template */
 var up=ada("tup","stup","kpu","skup");if(!up)return;
 bagian("Cara mengisi template dan mengunggah",true,[["Langkah 1","Buka halaman terkait, klik Unduh Template, pilih Excel."],["Langkah 2","Buka di Microsoft Excel, klik Enable Editing. Jangan mengubah, menghapus, atau memindahkan judul kolom."],["Langkah 3","Satu perusahaan mulai pada satu baris. Unit atau baris tambahan ditulis di bawahnya dengan Nama Perusahaan dikosongkan."],["Langkah 4","Tanggal ditulis seperti 02 Februari 2026. Angka tanpa satuan. Simpan sebagai .xlsx."],["Langkah 5","Klik Upload Data dan pilih file."],["Langkah 6","Klik Detail, periksa data sebelum dan sesudah serta data baru."],["Langkah 7","Klik Setuju & Terapkan jika benar, atau Batal jika salah. Sebelum disetujui, data belum berubah."],["Jika ada yang ditolak","Baca nomor baris pada catatan, perbaiki file, lalu unggah ulang. Data yang sama tidak menjadi ganda."]]);
-function ket(k){if(/^NIB|^NKU/.test(k))return "Boleh kosong; angka saja.";if(/^Nama Perusahaan/.test(k))return "Wajib. Tulis persis seperti di aplikasi.";if(/Kabupaten/.test(k))return "Pilih dari daftar.";if(/^Alamat/.test(k))return "Alamat lokasi; ejaan harus konsisten.";if(/Sumber Data/.test(k))return "Data Unit: isi jenis, kapasitas, sifat per unit. Data Sifat Penggunaan: isi hanya kapasitas Utama, Cadangan, Darurat.";if(/^Total/.test(k))return "Otomatis, tidak diisi.";if(/^(Utama|Cadangan|Darurat)/.test(k))return "Diisi hanya untuk Data Sifat Penggunaan; otomatis pada Data Unit.";if(/Usaha|Kualifikasi|Tenaga Teknis/.test(k))return "Pilih dari daftar.";if(/^Jenis Pembangkit|^Sifat/.test(k))return "Pilih dari daftar (pada IUPTLS hanya untuk Data Unit).";if(/^Kapasitas/.test(k))return "Angka saja (pada IUPTLS hanya untuk Data Unit).";if(/^Tanggal/.test(k))return "Contoh 02 Februari 2026.";if(/^Link/.test(k))return "Alamat lengkap https://.";if(/^Nomor|Tahun/.test(k))return "Salin sesuai dokumen.";return "Isi sesuai dokumen."}
+function ket(k){if(/^NIB/.test(k))return "Boleh kosong; angka saja.";if(/^NKU/.test(k))return "Boleh kosong; bebas.";if(/^Nama Perusahaan/.test(k))return "Wajib. Tulis persis seperti di aplikasi.";if(/Kabupaten/.test(k))return "Pilih dari daftar.";if(/^Alamat/.test(k))return "Alamat lokasi; ejaan harus konsisten.";if(/Sumber Data/.test(k))return "Data Unit: isi jenis, kapasitas, sifat per unit. Data Sifat Penggunaan: isi hanya kapasitas Utama, Cadangan, Darurat.";if(/^Total/.test(k))return "Otomatis, tidak diisi.";if(/^(Utama|Cadangan|Darurat)/.test(k))return "Diisi hanya untuk Data Sifat Penggunaan; otomatis pada Data Unit.";if(/Usaha|Kualifikasi|Tenaga Teknis/.test(k))return "Pilih dari daftar.";if(/^Jenis Pembangkit|^Sifat/.test(k))return "Pilih dari daftar (pada IUPTLS hanya untuk Data Unit).";if(/^Kapasitas/.test(k))return "Angka saja (pada IUPTLS hanya untuk Data Unit).";if(/^Tanggal/.test(k))return "Contoh 02 Februari 2026.";if(/^Link/.test(k))return "Alamat lengkap https://.";if(/^Nomor|Tahun/.test(k))return "Salin sesuai dokumen.";return "Isi sesuai dokumen."}
 function kolom(judul,syarat,L){bagian("Kolom template "+judul,syarat,L.map(function(k){return[k.replace(/ \(.*boleh.*\)| \(sesuai.*\)| \(contoh.*\)/,""),ket(k)]}))}
 var tv=TV;kolom("IUPTLS",ada("tup")&&ada("iuptls"),["NIB"].concat(tplRows()[0]));kolom("IUJPTL",ada("tup")&&ada("iujptl"),["NIB"].concat(tplRowsJ()[0]));
 TV="iuptls";kolom("Surat Teguran",ada("stup"),lHead("teguran"));kolom("Laporan (IUJPTL tanpa kolom kWh)",ada("kpu"),lHead("pelaporan"));TV=tv;
@@ -1988,5 +1998,48 @@ body.out .cpr{bottom:14px!important;right:6px!important}
 #lg .kp #medsos svg{width:22px!important;height:22px!important;fill:#111827!important;filter:none!important}
 #lg.lg{padding-bottom:24px!important}
 body.out .cpr{bottom:8px!important}</style>
-<script>document.querySelector("#lg .kp").appendChild(document.getElementById("medsos"));</script></body>
+<script>document.querySelector("#lg .kp").appendChild(document.getElementById("medsos"));</script><script>
+/* Tambah Data di Database: ingatkan bila Nama/NIB/NKU sudah ada, lalu gabungkan ke riwayat */
+function cekDobel(m,d,k,saatSimpan){
+if(D.indexOf(d)>-1||!/^IZN-M-/.test(d.id))return false;
+var el=function(n){return m.querySelector('[data-f="'+n+'"]')},nm=nrm(el("nm").value),nib=el("nib").value.trim(),nk=nrm(el("nk").value),G={},K=[];
+D.forEach(function(x){if(x===d||x.jn!==d.jn||!x.done)return;if(!((nm&&nrm(x.nm)===nm)||(nib&&String(x.nib||"").trim()===nib)||(nk&&nrm(x.nk)===nk)))return;var g=gKey(x);if(!G[g]){G[g]=1;K.push(g)}});
+if(!K.length){m._gab=null;m._tanda="";return false}
+var tanda=K.slice().sort().join("\n");if(tanda===m._tanda)return false;m._tanda=tanda;m._gab=null;
+var tg=function(x){return String(izinDate(x,k)||"")},P=K.map(function(g){var a=D.filter(function(x){return x!==d&&x.jn===d.jn&&gKey(x)===g}),baru=a.slice().sort(function(p,q){return tg(q).localeCompare(tg(p))})[0];return{key:g,anggota:a,baru:baru}});
+var q=document.createElement("dialog");q.className="stg";q.id="dlgdobel";
+q.innerHTML='<h3 style="margin:0 0 8px">Data perusahaan sudah ada</h3><div>Data perusahaan sudah ada, data yang ditambahkan akan di gabungkan ke riwayat perusahaan dengan data terbaru yang ditampilkan.</div><label>Data yang sudah ada</label><select style="width:100%">'+P.map(function(p,i){var x=p.baru,t=x.tek&&x.tek[k]||{};return '<option value="'+i+'">'+E([x.nm,"NIB "+(x.nib||"-"),"NKU "+(x.nk||"-"),t.alamat||t.kab||"-"].join(" | "))+"</option>"}).join("")+'</select><div class="act" style="justify-content:flex-end;margin-top:14px"><button type="button" data-n="1">Bukan perusahaan ini</button><button type="button" class="p" data-y="1">Gabungkan ke riwayat</button></div>';
+document.body.appendChild(q);
+q.querySelector("[data-n]").onclick=function(){q.close()};
+q.querySelector("[data-y]").onclick=function(){var p=P[+q.querySelector("select").value],x=p.baru,t=x.tek&&x.tek[k]||{};m._gab=p;
+["nm","nib","nk"].forEach(function(n){if(!el(n).value.trim())el(n).value=x[n]||""});
+["kab","alamat","pic","wa","email"].forEach(function(n){var i=el("t:"+n);if(i&&t[n])i.value=t[n]});q.close()};
+q.addEventListener("close",function(){q.remove()});q.showModal();return true}
+
+/* Template: lembar isian kosong (data baru), data lama di lembar "Data Existing" */
+(function(){
+var JUDUL="Keterangan (otomatis)";
+function kosong(fn){var s=D;D=[];try{return fn()}finally{D=s}}
+function huruf(n){var h="";while(n){h=String.fromCharCode(65+(n-1)%26)+h;n=Math.floor((n-1)/26)}return h}
+window.sipetirLembar=function(wb,isi){
+var ws=wb.worksheets[0],n=ws.columnCount,cNama=0,i,r;
+for(i=1;i<=n;i++)if(/^Nama Perusahaan/i.test(String(ws.getRow(1).getCell(i).value))){cNama=i;break}
+var ex=wb.addWorksheet("Data Existing",{views:[{state:"frozen",ySplit:1}]});
+isi.forEach(function(vals,ri){var row=ex.getRow(ri+1);vals.forEach(function(v,ci){var c=row.getCell(ci+1);c.numFmt=v instanceof Date?"dd mmmm yyyy":"@";c.value=v;if(!ri){c.font={bold:true};c.alignment={wrapText:true,vertical:"middle"}}})});
+for(i=1;i<=n;i++){ex.getColumn(i).width=ws.getColumn(i).width||20;var h=String(ws.getRow(1).getCell(i).value);if(/^(NIB|NKU)/i.test(h))for(r=2;r<=301;r++)ws.getRow(r).getCell(i).numFmt="@"}
+var k=n+1,hk=ws.getRow(1).getCell(k),L=huruf(cNama);
+hk.value=JUDUL;hk.style=JSON.parse(JSON.stringify(ws.getRow(1).getCell(cNama).style||{}));ws.getColumn(k).width=32;
+for(r=2;r<=301;r++)ws.getRow(r).getCell(k).value={formula:'IF(TRIM('+L+r+')="","",IF(COUNTIF(\'Data Existing\'!$'+L+':$'+L+',TRIM('+L+r+'))>0,"nama perusahaan sudah ada","data baru"))'};
+return wb};
+function nilai(ws){var out=[],akhir=1,n=ws.columnCount;ws.eachRow(function(row,rn){for(var i=1;i<=n;i++){var v=row.getCell(i).value;if(v!==null&&v!==""&&!(v&&v.formula!==undefined)){akhir=Math.max(akhir,rn);break}}});
+for(var r=1;r<=akhir;r++){var a=[];for(var i=1;i<=n;i++){var v=ws.getRow(r).getCell(i).value;a.push(v&&v.formula!==undefined?(v.result===undefined?null:v.result):v)}out.push(a)}
+/* kolom total IUPTLS berupa rumus: isi dengan jumlah per perusahaan */
+var H=out[0],iT=H.indexOf("Total Kapasitas (kW)"),iU=H.indexOf("Kapasitas Unit (kW)"),iS=H.indexOf("Sifat Penggunaan"),iN=-1;H.forEach(function(h,i){if(iN<0&&/^Nama Perusahaan/.test(h))iN=i});
+if(iT>-1&&iU>-1){var induk=null;out.slice(1).forEach(function(a){if(a[iN])induk=a;if(!induk||a!==induk&&a[iN])return;var sifat=["Utama","Cadangan","Darurat"].indexOf(a[iS]);[0,1].forEach(function(j){var v=+a[iU+j]||0;if(!v)return;induk[iT+j]=(+induk[iT+j]||0)+v;if(sifat>-1)induk[iT+2+sifat*2+j]=(+induk[iT+2+sifat*2+j]||0)+v})})}
+return out}
+function bungkus(asli){return function(){var a=arguments,penuh=asli.apply(null,a),baru=kosong(function(){return asli.apply(null,a)});return sipetirLembar(baru,nilai(penuh.worksheets[0]))}}
+tplWb=bungkus(tplWb);tplWbJ=bungkus(tplWbJ);tplWbL=bungkus(tplWbL);
+window.sipetirKosong=kosong})();
+</script>
+</body>
 </html>
