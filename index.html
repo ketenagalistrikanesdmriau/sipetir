@@ -1755,9 +1755,17 @@ window.sipetirRender=function(){if(!vs.classList.contains("hid")){if(!$("sktab")
 setInterval(function(){if(ME&&!document.querySelector("dialog[open]"))sipetirRender()},1000);
 /* login di HP dan versi online */
 /* hanya jumlah izin terbit yang dibuka untuk halaman login */
-if(ol){var dengar=false,lama="";setInterval(function(){try{var db=firebase.database();
-if(!dengar){db.ref("publik").on("value",function(x){window.PUB=x.val()});dengar=true}
-if(ME&&ME.u!=="viewer"){var h=today(),n=function(j,k,awal){return D.filter(function(d){return d.jn===j&&String(izinDate(d,k)).indexOf(awal)===0}).length},v={b:h.slice(0,7),t:h.slice(0,4),bu:n(JIU1,"iuptls",h.slice(0,7)),bj:n(JIU2,"iujptl",h.slice(0,7)),tu:n(JIU1,"iuptls",h.slice(0,4)),tj:n(JIU2,"iujptl",h.slice(0,4))},t=JSON.stringify(v);if(t!==lama){lama=t;db.ref("publik").set(v)}}}catch(e){}},1000)}
+var SIMPAN="sipetir_publik",dengar=false,terkirim="",jedaBaca=0,jedaKirim=0;
+try{window.PUB=window.PUB||JSON.parse(localStorage.getItem(SIMPAN))}catch(e){}
+function ingatPub(v){window.PUB=v;try{localStorage.setItem(SIMPAN,JSON.stringify(v))}catch(e){}}
+function hitungPub(){var h=today(),n=function(j,k,awal){return D.filter(function(d){return d.done&&d.jn===j&&String(izinDate(d,k)).indexOf(awal)===0}).length};return{b:h.slice(0,7),t:h.slice(0,4),bu:n(JIU1,"iuptls",h.slice(0,7)),bj:n(JIU2,"iujptl",h.slice(0,7)),tu:n(JIU1,"iuptls",h.slice(0,4)),tj:n(JIU2,"iujptl",h.slice(0,4))}}
+setInterval(function(){
+/* angka dihitung dari data yang sama dengan Beranda */
+var v=null;if(ME||!ol){v=hitungPub();ingatPub(v)}
+if(!ol)return;
+try{var db=firebase.database();
+if(!dengar&&Date.now()>=jedaBaca){dengar=true;db.ref("publik").on("value",function(x){if(x.val()&&!ME)ingatPub(x.val())},function(e){dengar=false;jedaBaca=Date.now()+10000;console.warn("Angka halaman login tidak bisa dibaca: periksa rules publik",e&&e.message)})}
+if(v&&ME&&ME.u!=="viewer"&&Date.now()>=jedaKirim){var t=JSON.stringify(v);if(t!==terkirim){terkirim=t;db.ref("publik").set(v).catch(function(e){terkirim="";jedaKirim=Date.now()+10000;console.warn("Angka halaman login tidak bisa dikirim: periksa rules publik",e&&e.message)})}}}catch(e){}},1000)
 
 })();
 </script>
